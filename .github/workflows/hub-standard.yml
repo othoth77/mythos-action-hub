@@ -1,0 +1,21 @@
+name: hub-standard
+# D008 CI floor (othoth77/hub ADR-0008 point 5): MYTHOS HUB reusable workflows, pinned by full hub commit SHA
+# (hub main d2dee6f, PR othoth77/hub#29). Compliance is report-only (D008: report-only before any enforcement).
+# No tests job: no test suite (data repository: index.json + packages).
+# Public repository: the hub workflows always run it on GitHub-hosted runners (D008 point 6), whatever CI_RUNNER says.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  secrets:
+    uses: othoth77/hub/.github/workflows/secret-scan.yml@d2dee6fa801d0c8f035db1c29b47aa940bd2da8b # hub main (PR #29)
+    with:
+      runner: ${{ vars.CI_RUNNER || 'hosted' }}
+  compliance:
+    # report-only (D008: compliance starts report-only)
+    uses: othoth77/hub/.github/workflows/compliance.yml@d2dee6fa801d0c8f035db1c29b47aa940bd2da8b # hub main (PR #29)
+    with:
+      runner: ${{ vars.CI_RUNNER || 'hosted' }}
